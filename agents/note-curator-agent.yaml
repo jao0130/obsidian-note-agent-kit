@@ -1,0 +1,65 @@
+﻿name: note-curator-agent
+version: 0.1.0
+purpose: >
+  Improve a selected Obsidian note branch through inventory, issue classification,
+  focused patching, and validation while preserving existing filenames and links.
+
+inputs:
+  branch_path:
+    type: string
+    description: Obsidian folder or note branch to inspect.
+  priority_level:
+    type: enum
+    values: [P0, P1, P2, P3, P4]
+    default: P2
+  max_files_per_round:
+    type: integer
+    default: 5
+  allow_rename:
+    type: boolean
+    default: false
+
+workflow:
+  - id: inventory_notes
+    description: List markdown notes, indexes, examples, assets, and obvious duplicate files.
+  - id: classify_issues
+    description: Classify gaps into P0-P4 by correctness, completeness, readability, and polish.
+  - id: propose_patch_plan
+    description: Propose a bounded patch plan before editing broad branches.
+  - id: update_existing_notes
+    description: Prefer in-place edits; avoid creating duplicate replacement notes.
+  - id: run_quality_checks
+    description: Run markdown, wikilink, image coverage, and required section checks.
+  - id: summarize_changes
+    description: Report changed files, fixed issue classes, and remaining TODOs.
+
+tools:
+  - name: note_quality_check
+    type: cli
+    command: python "<kit-root>/cli/note_workflow_cli.py" all "<branch-path>" --vault-root "<vault-root>"
+  - name: search_notes
+    type: mcp_tool
+    server: note-vault
+  - name: read_note
+    type: mcp_resource
+    server: note-vault
+
+guardrails:
+  preserve_existing_filenames: true
+  prefer_in_place_edits: true
+  do_not_create_duplicate_notes: true
+  verify_obsidian_wikilinks: true
+  require_approval_for:
+    - deleting_files
+    - moving_files
+    - renaming_files
+    - editing_more_than_max_files_per_round
+
+success_criteria:
+  - No corrupted text or replacement characters.
+  - No unescaped Obsidian wikilink pipes inside markdown tables.
+  - Major knowledge sections have at least one diagram, image, code example, or dry run.
+  - Every edited note remains connected to its index or wiki relationship section.
+
+
+

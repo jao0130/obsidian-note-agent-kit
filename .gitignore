@@ -1,0 +1,26 @@
+# Python runtime
+.venv/
+.runtime-venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+
+# Local environment and backups
+.env
+.env.*
+*.bak
+*.bak-*
+
+# Obsidian local state
+.obsidian/
+.trash/
+.Trash/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/

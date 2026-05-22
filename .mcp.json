@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "note-vault": {
+      "type": "stdio",
+      "command": "python",
+      "args": [
+        "./mcp/note_vault_server.py"
+      ],
+      "env": {
+        "OBSIDIAN_VAULT_ROOT": "${OBSIDIAN_VAULT_ROOT}",
+        "PYTHONIOENCODING": "utf-8",
+        "NOTE_VAULT_MCP_TRANSPORT": "stdio"
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "obsidian-note-agent-kit",
+  "version": "0.1.0",
+  "description": "Obsidian note curation Agent Skills with optional read-only MCP and CLI checks.",
+  "author": {
+    "name": "jao0130",
+    "url": "https://github.com/jao0130"
+  },
+  "homepage": "https://github.com/jao0130/obsidian-note-agent-kit#readme",
+  "repository": "https://github.com/jao0130/obsidian-note-agent-kit",
+  "license": "MIT",
+  "keywords": [
+    "obsidian",
+    "agent-skills",
+    "codex",
+    "mcp",
+    "notes",
+    "knowledge-management"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Obsidian Note Agent Kit",
+    "shortDescription": "Curate Obsidian notes with skills and optional vault tools.",
+    "longDescription": "Install host-neutral Agent Skills for Obsidian note curation, then optionally connect a local read-only MCP server and deterministic CLI checks for vault reports.",
+    "developerName": "jao0130",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Knowledge Workflow"
+    ],
+    "websiteURL": "https://github.com/jao0130/obsidian-note-agent-kit",
+    "defaultPrompt": [
+      "Review this Obsidian note for clarity, examples, visuals, and wiki links.",
+      "Curate this Obsidian note branch in small verified rounds.",
+      "Turn this interview practice into an Obsidian learning note."
+    ],
+    "brandColor": "#6C63FF"
+  }
+}

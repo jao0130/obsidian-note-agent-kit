@@ -1,0 +1,14 @@
+# Manual Codex MCP example.
+# Replace both paths before using this block.
+
+[mcp_servers.note-vault]
+command = "python"
+args = ["C:/path/to/obsidian-note-agent-kit/mcp/note_vault_server.py"]
+startup_timeout_sec = 20
+tool_timeout_sec = 90
+enabled = true
+
+[mcp_servers.note-vault.env]
+OBSIDIAN_VAULT_ROOT = "C:/path/to/your/vault"
+PYTHONIOENCODING = "utf-8"
+NOTE_VAULT_MCP_TRANSPORT = "stdio"
